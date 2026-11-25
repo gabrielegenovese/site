@@ -20,8 +20,34 @@ pub fn view() {
           html.div([attribute.class("about-copy")], [
             html.p([], [
               html.text(
-                "I'm a PhD student in Computer Science at the Université Côte d'Azur.",
+                "I'm a PhD student in Computer Science in a cotutelle between ",
               ),
+              external_link(
+                "Université Côte d'Azur",
+                "https://www.univ-cotedazur.fr/",
+              ),
+              html.text(", supervised by "),
+              external_link(
+                "Cinzia Di Giusto",
+                "https://webusers.i3s.unice.fr/~cdigiusto/web/",
+              ),
+              html.text(" at the "),
+              external_link("I3S laboratory", "https://i3s.univ-cotedazur.fr/en/"),
+              html.text(", and "),
+              external_link("University of Bologna", "https://www.unibo.it/en"),
+              html.text(", supervised by "),
+              external_link("Ivan Lanese", "https://cs.unibo.it/~lanese/"),
+              html.text(" in the "),
+              external_link("OLAS team", "https://www.inria.fr/en/olas"),
+              html.text("."),
+            ]),
+            html.p([], [
+              html.text("I'm also part of the "),
+              external_link(
+                "Theory of Software Systems group at Bologna",
+                "https://tss-bologna.github.io/",
+              ),
+              html.text("."),
             ]),
             html.p([], [
               html.text(
@@ -39,6 +65,17 @@ pub fn view() {
       ]),
     ]),
   ])
+}
+
+fn external_link(label: String, url: String) -> Element(a) {
+  html.a(
+    [
+      attribute.href(url),
+      attribute.target("_blank"),
+      attribute.rel("noopener noreferrer"),
+    ],
+    [html.text(label)],
+  )
 }
 
 type School {
