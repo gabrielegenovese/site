@@ -16,6 +16,14 @@ pub fn head(page: String) -> Element(a) {
       attribute.content("#fcfbf8"),
     ]),
     html.script([attribute.src("./theme.js")], ""),
+    html.script(
+      [
+        attribute("data-goatcounter", "https://gabrigeno.cappuccino.ovh/count"),
+        attribute("async", ""),
+        attribute.src("https://gabrigeno.cappuccino.ovh/count.js"),
+      ],
+      "",
+    ),
     html.title([], "Gabriele Genovese " <> page),
     html.link([attribute.href("./style.css"), attribute.rel("stylesheet")]),
     html.link([
